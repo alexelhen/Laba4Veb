@@ -1,0 +1,215 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f0f2f5;
+  --card: #ffffff;
+  --text: #1f2329;
+  --muted: #7a8089;
+  --line: #eceef1;
+  --yellow: #ffdb4d;
+  --yellow-hover: #ffd21f;
+  --radius: 24px;
+  --shadow: 0 4px 18px rgba(31, 35, 41, 0.07);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Шапка */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--card);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo__icon {
+  width: 34px;
+  height: 34px;
+}
+
+.logo__text {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.header__actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Кнопки */
+.btn {
+  height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn--yellow {
+  background: var(--yellow);
+}
+
+.btn--yellow:hover {
+  background: var(--yellow-hover);
+}
+
+.btn--light {
+  background: var(--bg);
+}
+
+.btn--light:hover {
+  background: #e4e7eb;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Основная часть */
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.weather {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Карточка с погодой сейчас */
+.fact {
+  padding: 24px;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, #3d9bff 0%, #8cc8ff 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.fact__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.fact__place {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.fact__time {
+  font-size: 15px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.fact__main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 22px;
+}
+
+.fact__temp {
+  font-size: 88px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.fact__icon {
+  width: 84px;
+  height: 84px;
+}
+
+.fact__condition {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.fact__feels {
+  margin-top: 4px;
+  opacity: 0.85;
+}
+
+.fact__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail__name {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.detail__value {
+  font-weight: 600;
+}
+
+/* Прогноз по дням */
+.days {
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.days__title {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
