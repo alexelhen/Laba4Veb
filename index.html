@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Погода</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <div class="logo">
+        <span class="logo__text">Погода</span>
+      </div>
+      <div class="header__actions">
+        <button type="button" class="btn btn--light" id="refreshBtn">Обновить</button>
+        <button type="button" class="btn btn--yellow" id="addCityBtn">Добавить город</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <nav class="places" id="places"></nav>
+
+    <div class="weather" id="weather">
+      <section class="fact" id="fact">
+        <div class="fact__top">
+          <h1 class="fact__place" id="factPlace"></h1>
+          <p class="fact__time" id="factTime"></p>
+        </div>
+        <div class="fact__main">
+          <span class="fact__temp" id="factTemp"></span>
+          <img class="fact__icon" id="factIcon" src="" alt="">
+          <div class="fact__desc">
+            <p class="fact__condition" id="factCondition"></p>
+            <p class="fact__feels" id="factFeels"></p>
+          </div>
+        </div>
+        <ul class="fact__details">
+          <li class="detail">
+            <span class="detail__name">Ветер</span>
+            <span class="detail__value" id="factWind"></span>
+          </li>
+          <li class="detail">
+            <span class="detail__name">Влажность</span>
+            <span class="detail__value" id="factHumidity"></span>
+          </li>
+          <li class="detail">
+            <span class="detail__name">Давление</span>
+            <span class="detail__value" id="factPressure"></span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="days">
+        <h2 class="days__title">Прогноз на 7 дней</h2>
+        <ul class="days__list" id="days"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
