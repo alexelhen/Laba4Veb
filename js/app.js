@@ -5,6 +5,8 @@ var mainPlace = { id: 'main', name: 'Санкт-Петербург', lat: 59.94,
 function showPlace(place) {
   loadForecast(place.lat, place.lon).then(function (data) {
     showFact(place, data);
+    showHours(data);
+    showDays(data);
   });
 }
 

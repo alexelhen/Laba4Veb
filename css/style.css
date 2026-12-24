@@ -119,7 +119,8 @@ ul {
 
 .weather {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  /* minmax(0, ...) не даёт ленте часов растянуть колонку */
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
@@ -233,4 +234,95 @@ ul {
 
 .fact--night {
   background: linear-gradient(160deg, #1c2541 0%, #3b4a74 100%);
+}
+
+/* Почасовой прогноз: горизонтальная лента с прокруткой */
+.hours {
+  display: flex;
+  gap: 4px;
+  margin-top: 22px;
+  padding: 12px 8px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.hour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 58px;
+}
+
+.hour__time {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.hour__icon {
+  width: 36px;
+  height: 36px;
+}
+
+.hour__temp {
+  font-weight: 600;
+}
+
+/* Строка одного дня */
+.day {
+  display: grid;
+  grid-template-columns: 118px 40px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.day:last-child {
+  border-bottom: none;
+}
+
+.day__when {
+  display: flex;
+  flex-direction: column;
+}
+
+.day__name {
+  font-weight: 600;
+}
+
+.day__date {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.day__icon {
+  width: 40px;
+  height: 40px;
+}
+
+.day__condition {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.day__temps {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.day__max {
+  min-width: 38px;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.day__min {
+  min-width: 32px;
+  color: var(--muted);
+  text-align: right;
 }
