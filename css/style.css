@@ -213,3 +213,24 @@ ul {
   margin-bottom: 8px;
   font-size: 20px;
 }
+
+/* Цвет карточки под погоду */
+.fact--clear {
+  background: linear-gradient(160deg, #3d9bff 0%, #8cc8ff 100%);
+}
+
+.fact--cloudy {
+  background: linear-gradient(160deg, #7b90a8 0%, #b3c1d1 100%);
+}
+
+.fact--rain {
+  background: linear-gradient(160deg, #586b81 0%, #8d9fb2 100%);
+}
+
+.fact--snow {
+  background: linear-gradient(160deg, #7f9cbd 0%, #bccde0 100%);
+}
+
+.fact--night {
+  background: linear-gradient(160deg, #1c2541 0%, #3b4a74 100%);
+}
