@@ -326,3 +326,27 @@ ul {
   color: var(--muted);
   text-align: right;
 }
+
+/* Сообщения: определение места, загрузка, ошибки */
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.status[hidden],
+.weather[hidden] {
+  display: none;
+}
+
+.status__text {
+  max-width: 460px;
+  font-size: 18px;
+  line-height: 1.4;
+}
