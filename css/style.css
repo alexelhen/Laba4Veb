@@ -480,3 +480,82 @@ ul {
   padding: 10px 12px;
   color: var(--muted);
 }
+
+/* Вкладки мест над прогнозом */
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.places:empty {
+  display: none;
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.place--active {
+  background: var(--text);
+}
+
+.place__name {
+  padding: 9px 16px;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.place--active .place__name {
+  color: #ffffff;
+}
+
+.place__name--geo {
+  padding-left: 36px;
+  background: url("../icons/pin.svg") no-repeat 12px center / 18px;
+}
+
+.place__remove {
+  margin-right: 6px;
+  padding: 2px 8px;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.place__remove:hover {
+  background: rgba(127, 127, 127, 0.18);
+}
+
+/* Крестик в окне */
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.modal__close[hidden] {
+  display: none;
+}

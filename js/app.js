@@ -1,10 +1,14 @@
-// Запуск приложения
+// Запуск приложения и работа со списком мест
 var statusBox = document.getElementById('status');
 var statusText = document.getElementById('statusText');
 var weatherBox = document.getElementById('weather');
+var placesBox = document.getElementById('places');
+var addCityBtn = document.getElementById('addCityBtn');
 
 // Первое место: текущее местоположение или город, который ввёл пользователь
 var mainPlace = null;
+var cities = [];          // дополнительные города
+var selectedId = 'main';  // какое место сейчас открыто
 
 function showMessage(text) {
   statusText.textContent = text;
@@ -12,8 +16,67 @@ function showMessage(text) {
   weatherBox.hidden = true;
 }
 
+function allPlaces() {
+  if (mainPlace === null) {
+    return cities.slice();
+  }
+  return [mainPlace].concat(cities);
+}
+
+function findPlace(id) {
+  var list = allPlaces();
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].id === id) {
+      return list[i];
+    }
+  }
+  return null;
+}
+
+function makePlaceTab(place) {
+  var tab = makeElement('div', 'place');
+  if (place.id === selectedId) {
+    tab.classList.add('place--active');
+  }
+
+  var nameBtn = makeElement('button', 'place__name', place.name);
+  nameBtn.type = 'button';
+  if (place.isGeo) {
+    nameBtn.classList.add('place__name--geo');
+  }
+  nameBtn.addEventListener('click', function () {
+    selectPlace(place.id);
+  });
+  tab.appendChild(nameBtn);
+
+  // первое место удалить нельзя, остальные можно
+  if (place.id !== 'main') {
+    var removeBtn = makeElement('button', 'place__remove', '×');
+    removeBtn.type = 'button';
+    removeBtn.setAttribute('aria-label', 'Удалить ' + place.name);
+    removeBtn.addEventListener('click', function () {
+      removeCity(place.id);
+    });
+    tab.appendChild(removeBtn);
+  }
+  return tab;
+}
+
+function renderPlaces() {
+  placesBox.replaceChildren();
+  var list = allPlaces();
+  for (var i = 0; i < list.length; i++) {
+    placesBox.appendChild(makePlaceTab(list[i]));
+  }
+  addCityBtn.disabled = mainPlace === null;
+}
+
 function showPlace(place) {
   loadForecast(place.lat, place.lon).then(function (data) {
+    // пока шёл запрос, пользователь мог открыть другое место
+    if (selectedId !== place.id) {
+      return;
+    }
     statusBox.hidden = true;
     weatherBox.hidden = false;
     showFact(place, data);
@@ -22,14 +85,58 @@ function showPlace(place) {
   });
 }
 
+function showSelected() {
+  var place = findPlace(selectedId);
+  if (place !== null) {
+    showPlace(place);
+  }
+}
+
+function selectPlace(id) {
+  selectedId = id;
+  renderPlaces();
+  showSelected();
+}
+
+function addCity(city) {
+  var id = 'city-' + city.id;
+  if (findPlace(id) !== null || (mainPlace !== null && mainPlace.geoId === city.id)) {
+    return 'Этот город уже есть в списке';
+  }
+  cities.push({ id: id, name: city.name, region: city.region, lat: city.lat, lon: city.lon });
+  closeCityForm();
+  selectPlace(id);
+  return '';
+}
+
+function removeCity(id) {
+  var rest = [];
+  for (var i = 0; i < cities.length; i++) {
+    if (cities[i].id !== id) {
+      rest.push(cities[i]);
+    }
+  }
+  cities = rest;
+  if (selectedId === id) {
+    selectedId = 'main';
+  }
+  renderPlaces();
+  showSelected();
+}
+
+function setMainPlace(place) {
+  mainPlace = place;
+  selectPlace('main');
+}
+
 // Без геопозиции первое место пользователь выбирает сам
 function onLocationError(reason) {
   showMessage(reason + ' Укажите город, чтобы увидеть прогноз.');
   openCityForm('Укажите ваш город', reason + ' Покажем прогноз для города, который вы выберете.', function (city) {
-    mainPlace = { id: 'main', name: city.name, lat: city.lat, lon: city.lon, geoId: city.id, isGeo: false };
     closeCityForm();
-    showPlace(mainPlace);
-  });
+    setMainPlace({ id: 'main', name: city.name, lat: city.lat, lon: city.lon, geoId: city.id, isGeo: false });
+    return '';
+  }, false);
 }
 
 // При первом открытии браузер спрашивает разрешение на геопозицию
@@ -40,14 +147,13 @@ function detectLocation() {
   }
   showMessage('Определяем местоположение…');
   navigator.geolocation.getCurrentPosition(function (position) {
-    mainPlace = {
+    setMainPlace({
       id: 'main',
       name: 'Текущее местоположение',
       lat: position.coords.latitude,
       lon: position.coords.longitude,
       isGeo: true
-    };
-    showPlace(mainPlace);
+    });
   }, function (error) {
     if (error.code === error.PERMISSION_DENIED) {
       onLocationError('Доступ к геопозиции запрещён.');
@@ -57,4 +163,9 @@ function detectLocation() {
   }, { timeout: 10000 });
 }
 
+addCityBtn.addEventListener('click', function () {
+  openCityForm('Добавить город', '', addCity, true);
+});
+
+renderPlaces();
 detectLocation();

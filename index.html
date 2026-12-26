@@ -68,6 +68,7 @@
 
   <div class="modal" id="cityModal" hidden>
     <form class="modal__box" id="cityForm" novalidate autocomplete="off">
+      <button type="button" class="modal__close" id="closeModalBtn" aria-label="Закрыть">×</button>
       <h2 class="modal__title" id="modalTitle">Добавить город</h2>
       <p class="modal__text" id="modalText" hidden></p>
       <div class="field" id="cityField">
@@ -75,7 +76,7 @@
         <ul class="suggest" id="suggest" hidden></ul>
         <p class="field__error" id="cityError"></p>
       </div>
-      <button type="submit" class="btn btn--yellow btn--wide" id="cityAddBtn">Показать погоду</button>
+      <button type="submit" class="btn btn--yellow btn--wide" id="cityAddBtn">Добавить</button>
     </form>
   </div>
 

@@ -8,13 +8,19 @@ var modalTitle = document.getElementById('modalTitle');
 var modalText = document.getElementById('modalText');
 var cityField = document.getElementById('cityField');
 var suggestList = document.getElementById('suggest');
+var closeModalBtn = document.getElementById('closeModalBtn');
 
-var onCityChosen = null;   // что делать с городом, который прошёл проверку
+// что делать с городом, который прошёл проверку.
+// Функция возвращает текст ошибки или пустую строку
+var onCityChosen = null;
+var canCloseForm = true;   // первое место выбрать обязательно, окно не закрывается
 var selectedCity = null;   // город, выбранный в выпадающем списке
 var searchTimer = null;
 var searchNumber = 0;      // номер последнего запроса подсказок
 
-function openCityForm(title, text, callback) {
+function openCityForm(title, text, callback, canClose) {
+  canCloseForm = canClose;
+  closeModalBtn.hidden = !canClose;
   modalTitle.textContent = title;
   modalText.textContent = text;
   modalText.hidden = text === '';
@@ -137,6 +143,28 @@ document.addEventListener('click', function (event) {
   }
 });
 
+function chooseCity(city) {
+  var problem = onCityChosen(city);
+  if (problem) {
+    showCityError(problem);
+  }
+}
+
+closeModalBtn.addEventListener('click', closeCityForm);
+
+// окно закрывается по Esc и по клику на затемнение
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape' && !cityModal.hidden && canCloseForm) {
+    closeCityForm();
+  }
+});
+
+cityModal.addEventListener('click', function (event) {
+  if (event.target === cityModal && canCloseForm) {
+    closeCityForm();
+  }
+});
+
 cityForm.addEventListener('submit', function (event) {
   event.preventDefault();
   var text = cityInput.value.trim();
@@ -148,7 +176,7 @@ cityForm.addEventListener('submit', function (event) {
 
   // город выбран из списка, проверять его не нужно
   if (selectedCity !== null && normalizeName(selectedCity.name) === normalizeName(text)) {
-    onCityChosen(selectedCity);
+    chooseCity(selectedCity);
     return;
   }
 
@@ -161,7 +189,7 @@ cityForm.addEventListener('submit', function (event) {
       showCityError('Город «' + text + '» не найден. Выберите город из списка');
       return;
     }
-    onCityChosen(city);
+    chooseCity(city);
   }).catch(function () {
     cityAddBtn.disabled = false;
     showCityError('Не удалось проверить город. Попробуйте ещё раз');
