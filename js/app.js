@@ -22,8 +22,14 @@ function showPlace(place) {
   });
 }
 
+// Без геопозиции первое место пользователь выбирает сам
 function onLocationError(reason) {
-  showMessage(reason + ' Укажите город вручную.');
+  showMessage(reason + ' Укажите город, чтобы увидеть прогноз.');
+  openCityForm('Укажите ваш город', reason + ' Покажем прогноз для города, который вы выберете.', function (city) {
+    mainPlace = { id: 'main', name: city.name, lat: city.lat, lon: city.lon, geoId: city.id, isGeo: false };
+    closeCityForm();
+    showPlace(mainPlace);
+  });
 }
 
 // При первом открытии браузер спрашивает разрешение на геопозицию

@@ -1,5 +1,6 @@
 // Запросы к open-meteo. Ключ API не нужен
 var FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
+var GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 
 function getJson(url) {
   return fetch(url).then(function (response) {
@@ -23,4 +24,35 @@ function loadForecast(lat, lon) {
     forecast_days: 7
   });
   return getJson(FORECAST_URL + '?' + params.toString());
+}
+
+// Ищет города по названию. Если ничего не найдено, в ответе нет поля results
+function searchCities(text) {
+  var params = new URLSearchParams({ name: text, count: 5, language: 'ru', format: 'json' });
+  return getJson(GEOCODING_URL + '?' + params.toString()).then(function (data) {
+    var list = data.results || [];
+    var cities = [];
+    for (var i = 0; i < list.length; i++) {
+      cities.push({
+        id: list[i].id,
+        name: list[i].name,
+        region: makeRegion(list[i]),
+        lat: list[i].latitude,
+        lon: list[i].longitude
+      });
+    }
+    return cities;
+  });
+}
+
+// Подпись вида "Россия, Татарстан". У некоторых мест страны в ответе нет
+function makeRegion(item) {
+  var parts = [];
+  if (item.country) {
+    parts.push(item.country);
+  }
+  if (item.admin1 && item.admin1 !== item.name) {
+    parts.push(item.admin1);
+  }
+  return parts.join(', ');
 }
