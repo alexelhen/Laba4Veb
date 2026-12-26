@@ -12,6 +12,7 @@ var suggestList = document.getElementById('suggest');
 var onCityChosen = null;   // что делать с городом, который прошёл проверку
 var selectedCity = null;   // город, выбранный в выпадающем списке
 var searchTimer = null;
+var searchNumber = 0;      // номер последнего запроса подсказок
 
 function openCityForm(title, text, callback) {
   modalTitle.textContent = title;
@@ -55,6 +56,8 @@ function findByName(list, text) {
 }
 
 function hideSuggest() {
+  // ответы на уже отправленные запросы больше не нужны
+  searchNumber = searchNumber + 1;
   suggestList.hidden = true;
   suggestList.replaceChildren();
 }
@@ -93,10 +96,20 @@ function pickCity(city) {
   cityInput.focus();
 }
 
+// Ответы приходят не по порядку: ответ на "Мо" может прийти позже ответа на "Москв".
+// Показываем только ответ на последний запрос
 function runSearch(text) {
+  searchNumber = searchNumber + 1;
+  var myNumber = searchNumber;
   searchCities(text).then(function (list) {
+    if (myNumber !== searchNumber) {
+      return;
+    }
     showSuggest(list);
   }).catch(function () {
+    if (myNumber !== searchNumber) {
+      return;
+    }
     hideSuggest();
     showCityError('Не удалось загрузить список городов');
   });
