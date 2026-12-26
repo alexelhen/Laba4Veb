@@ -4,16 +4,31 @@ var statusText = document.getElementById('statusText');
 var weatherBox = document.getElementById('weather');
 var placesBox = document.getElementById('places');
 var addCityBtn = document.getElementById('addCityBtn');
+var refreshBtn = document.getElementById('refreshBtn');
+var statusSpinner = document.getElementById('statusSpinner');
+var retryBtn = document.getElementById('retryBtn');
 
 // Первое место: текущее местоположение или город, который ввёл пользователь
 var mainPlace = null;
 var cities = [];          // дополнительные города
 var selectedId = 'main';  // какое место сейчас открыто
+var cache = {};           // id места -> загруженный прогноз
 
-function showMessage(text) {
+// kind: 'loading' - крутится загрузка, 'error' - есть кнопка «Повторить», 'info' - просто текст
+function showStatus(kind, text) {
   statusText.textContent = text;
+  statusSpinner.hidden = kind !== 'loading';
+  retryBtn.hidden = kind !== 'error';
   statusBox.hidden = false;
   weatherBox.hidden = true;
+}
+
+function showWeather(place, data) {
+  statusBox.hidden = true;
+  weatherBox.hidden = false;
+  showFact(place, data);
+  showHours(data);
+  showDays(data);
 }
 
 function allPlaces() {
@@ -69,20 +84,34 @@ function renderPlaces() {
     placesBox.appendChild(makePlaceTab(list[i]));
   }
   addCityBtn.disabled = mainPlace === null;
+  refreshBtn.disabled = mainPlace === null;
 }
 
-function showPlace(place) {
+function loadPlace(place) {
+  showStatus('loading', 'Загружаем прогноз…');
+  refreshBtn.disabled = true;
   loadForecast(place.lat, place.lon).then(function (data) {
+    cache[place.id] = data;
+    refreshBtn.disabled = false;
     // пока шёл запрос, пользователь мог открыть другое место
-    if (selectedId !== place.id) {
-      return;
+    if (selectedId === place.id) {
+      showWeather(place, data);
     }
-    statusBox.hidden = true;
-    weatherBox.hidden = false;
-    showFact(place, data);
-    showHours(data);
-    showDays(data);
+  }).catch(function () {
+    refreshBtn.disabled = false;
+    if (selectedId === place.id) {
+      showStatus('error', 'Не удалось загрузить прогноз. Проверьте подключение к интернету и попробуйте ещё раз.');
+    }
   });
+}
+
+// Уже загруженный прогноз берём из памяти, чтобы не ждать при переключении вкладок
+function showPlace(place) {
+  if (cache[place.id]) {
+    showWeather(place, cache[place.id]);
+  } else {
+    loadPlace(place);
+  }
 }
 
 function showSelected() {
@@ -117,6 +146,7 @@ function removeCity(id) {
     }
   }
   cities = rest;
+  delete cache[id];
   if (selectedId === id) {
     selectedId = 'main';
   }
@@ -131,7 +161,7 @@ function setMainPlace(place) {
 
 // Без геопозиции первое место пользователь выбирает сам
 function onLocationError(reason) {
-  showMessage(reason + ' Укажите город, чтобы увидеть прогноз.');
+  showStatus('info', reason + ' Укажите город, чтобы увидеть прогноз.');
   openCityForm('Укажите ваш город', reason + ' Покажем прогноз для города, который вы выберете.', function (city) {
     closeCityForm();
     setMainPlace({ id: 'main', name: city.name, lat: city.lat, lon: city.lon, geoId: city.id, isGeo: false });
@@ -145,7 +175,7 @@ function detectLocation() {
     onLocationError('Браузер не поддерживает геолокацию.');
     return;
   }
-  showMessage('Определяем местоположение…');
+  showStatus('loading', 'Определяем местоположение…');
   navigator.geolocation.getCurrentPosition(function (position) {
     setMainPlace({
       id: 'main',
@@ -166,6 +196,14 @@ function detectLocation() {
 addCityBtn.addEventListener('click', function () {
   openCityForm('Добавить город', '', addCity, true);
 });
+
+// «Обновить» заново отправляет запрос, страница не перезагружается
+refreshBtn.addEventListener('click', function () {
+  cache = {};
+  showSelected();
+});
+
+retryBtn.addEventListener('click', showSelected);
 
 renderPlaces();
 detectLocation();
