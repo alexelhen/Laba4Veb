@@ -428,3 +428,55 @@ ul {
   width: 100%;
   height: 48px;
 }
+
+/* Выпадающий список городов */
+.suggest {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  max-height: 260px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+  overflow-y: auto;
+}
+
+.suggest[hidden] {
+  display: none;
+}
+
+.suggest__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.suggest__item:hover {
+  background: var(--bg);
+}
+
+.suggest__name {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.suggest__region {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.suggest__empty {
+  padding: 10px 12px;
+  color: var(--muted);
+}
