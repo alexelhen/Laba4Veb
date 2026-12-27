@@ -121,8 +121,13 @@ function showSelected() {
   }
 }
 
+function saveAll() {
+  savePlaces(mainPlace, cities, selectedId);
+}
+
 function selectPlace(id) {
   selectedId = id;
+  saveAll();
   renderPlaces();
   showSelected();
 }
@@ -150,6 +155,7 @@ function removeCity(id) {
   if (selectedId === id) {
     selectedId = 'main';
   }
+  saveAll();
   renderPlaces();
   showSelected();
 }
@@ -205,5 +211,19 @@ refreshBtn.addEventListener('click', function () {
 
 retryBtn.addEventListener('click', showSelected);
 
-renderPlaces();
-detectLocation();
+// Если места уже сохранены, геопозицию заново не спрашиваем
+function start() {
+  var saved = loadSaved();
+  if (saved === null) {
+    renderPlaces();
+    detectLocation();
+    return;
+  }
+  mainPlace = saved.main;
+  cities = saved.cities;
+  selectedId = findPlace(saved.selectedId) !== null ? saved.selectedId : 'main';
+  renderPlaces();
+  showSelected();
+}
+
+start();
