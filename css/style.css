@@ -579,3 +579,124 @@ ul {
     transform: rotate(360deg);
   }
 }
+
+/* Планшет: прогноз по дням уходит под карточку */
+@media (max-width: 860px) {
+  .weather {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Телефон */
+@media (max-width: 560px) {
+  .header__inner {
+    padding: 10px 12px;
+  }
+
+  .logo__text {
+    font-size: 19px;
+  }
+
+  .header__actions {
+    gap: 6px;
+  }
+
+  .btn {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .btn--wide {
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .page {
+    padding: 12px;
+  }
+
+  .places {
+    margin-bottom: 12px;
+  }
+
+  .place__name {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .place__name--geo {
+    padding-left: 32px;
+    background-position: 10px center;
+  }
+
+  .fact {
+    padding: 18px 16px;
+  }
+
+  .fact__top {
+    flex-wrap: wrap;
+  }
+
+  .fact__place {
+    font-size: 19px;
+  }
+
+  .fact__main {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 14px 0 18px;
+  }
+
+  .fact__temp {
+    font-size: 64px;
+  }
+
+  .fact__icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .fact__desc {
+    width: 100%;
+  }
+
+  .fact__details {
+    gap: 10px 20px;
+  }
+
+  .days {
+    padding: 16px;
+  }
+
+  /* описание погоды по дням прячем, остаётся иконка */
+  .day {
+    grid-template-columns: minmax(0, 1fr) 36px auto;
+    gap: 10px;
+  }
+
+  .day__condition {
+    display: none;
+  }
+
+  .day__icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .modal {
+    align-items: flex-start;
+    padding-top: 56px;
+  }
+
+  .modal__box {
+    padding: 24px 16px 18px;
+  }
+}
+
+/* Совсем узкий экран: от логотипа остаётся только значок */
+@media (max-width: 400px) {
+  .logo__text {
+    display: none;
+  }
+}
