@@ -5,6 +5,7 @@
 - Студент: Эль Хеннави Александр
 - Группа: К3362
 - Репозиторий: https://github.com/alexelhen/Laba4Veb
+- Деплой: https://eloquent-peony-28159c.netlify.app
 
 ## Что умеет приложение
 
